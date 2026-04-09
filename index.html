@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taskflow — Todo List</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <main>
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-row">
+        <div class="logo-icon">
+          <i data-lucide="check-square" style="width:24px;height:24px;"></i>
+        </div>
+        <h1>Task<span>flow</span></h1>
+      </div>
+      <p class="subtitle">Organize your day, one task at a time</p>
+    </header>
+
+    <!-- Progress Card -->
+    <section class="progress-card" aria-label="Task progress">
+      <div class="progress-ring-wrapper">
+        <svg class="progress-ring" width="72" height="72" viewBox="0 0 72 72">
+          <circle class="progress-ring-bg" cx="36" cy="36" r="30"></circle>
+          <circle class="progress-ring-fill" id="progressRing" cx="36" cy="36" r="30"
+                  stroke-dasharray="188.5" stroke-dashoffset="188.5"></circle>
+        </svg>
+        <div class="progress-text" id="progressText">0/0</div>
+      </div>
+      <div class="progress-info">
+        <h2 id="progressTitle">No tasks yet</h2>
+        <p class="motivation" id="progressMotivation">Add your first task to get started</p>
+      </div>
+      <div class="progress-stats">
+        <div class="stat-chip active">
+          <span class="stat-num" id="statActive">0</span>
+          <span class="stat-label">Active</span>
+        </div>
+        <div class="stat-chip done">
+          <span class="stat-num" id="statDone">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Section -->
+    <section class="input-section" aria-label="Add new task">
+      <form class="input-row" id="taskForm" autocomplete="off">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="Enter a task here..."
+          aria-label="Task description"
+          maxlength="200"
+          required
+        >
+        <button type="submit" class="btn btn-primary">
+          <i data-lucide="plus" style="width:18px;height:18px;"></i>
+          Add Task
+        </button>
+      </form>
+    </section>
+
+    <!-- Filter Tabs -->
+    <nav class="filter-bar" aria-label="Filter tasks">
+      <button class="filter-tab active" data-filter="all">
+        All<span class="count" id="countAll">0</span>
+      </button>
+      <button class="filter-tab" data-filter="active">
+        In Progress<span class="count" id="countActive">0</span>
+      </button>
+      <button class="filter-tab" data-filter="completed">
+        Completed<span class="count" id="countDone">0</span>
+      </button>
+    </nav>
+
+    <!-- Task List -->
+    <section class="task-list-container" aria-label="Task list">
+      <div class="task-table-header" aria-hidden="true">
+        <span></span>
+        <span>Todo Task</span>
+        <span>Status</span>
+        <span style="text-align:right">Actions</span>
+      </div>
+      <div class="task-list" id="taskList" role="list"></div>
+    </section>
+
+    <!-- List Footer -->
+    <footer class="list-footer" id="listFooter" style="display:none;">
+      <span class="footer-info" id="footerInfo"></span>
+      <button class="btn btn-action btn-clear" id="clearCompleted" data-tooltip="Clear completed">
+        <i data-lucide="trash-2" style="width:15px;height:15px;"></i>
+        &nbsp;Clear Done
+      </button>
+    </footer>
+  </main>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal" role="dialog" aria-modal="true" aria-label="Edit task">
+    <div class="modal-box">
+      <h3>Edit Task</h3>
+      <input type="text" id="editInput" aria-label="Edit task description" maxlength="200">
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="editCancel">Cancel</button>
+        <button class="btn btn-primary" id="editSave">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
